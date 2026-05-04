@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Terms and Conditions for Taj Fireworks. Delivery, refund, and ordering policies.">
+    <title>Terms & Conditions — Taj Fireworks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <style>
+        .terms-page {
+            max-width: 800px;
+            margin: 40px auto 80px;
+            padding: 0 24px;
+        }
+        .terms-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .terms-section {
+            margin-bottom: 30px;
+        }
+        .terms-section h3 {
+            color: var(--primary-light);
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .terms-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .terms-section li {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            position: relative;
+            padding-left: 20px;
+        }
+        .terms-section li::before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        .hindi {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+        .last-updated {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+        @media (max-width: 600px) {
+            .terms-card { padding: 24px; }
+            .terms-section h3 { font-size: 1.1rem; flex-direction: column; align-items: flex-start; gap: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo" id="logo-link">
+                <span class="logo-icon">🎆</span>
+                <span class="logo-text">Taj <span class="logo-highlight">Fireworks</span></span>
+            </a>
+            <nav class="nav-desktop">
+                <a href="index.html" class="nav-link">Shop (दुकान)</a>
+                <a href="bookings.html" class="nav-link">Wedding Bookings (शादी की बुकिंग)</a>
+                <a href="orders.html" class="nav-link">My Orders (मेरे ऑर्डर)</a>
+                <a href="contact.html" class="nav-link">Contact (संपर्क)</a>
+                <a href="#" class="nav-link btn-settings"><span>⚙️</span> Settings (सेटिंग्स)</a>
+                <a href="cart.html" class="nav-link nav-cart">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+            </nav>
+            <div class="header-actions">
+                <div class="mobile-quick-actions">
+                    <a href="bookings.html" class="mobile-quick-btn" title="Bookings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="mobile-quick-label">Booking</span></a>
+                    <a href="cart.html" class="mobile-quick-btn" id="mobile-cart-link" title="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg><span class="cart-badge mobile-cart-badge" id="mobile-cart-badge">0</span><span class="mobile-quick-label">Cart</span></a>
+                </div>
+                <div class="user-profile" id="user-profile" style="display:none;">
+                    <img src="" alt="Profile" class="user-avatar" id="user-avatar">
+                    <span class="user-name" id="user-name"></span>
+                    <button class="btn-logout" id="btn-logout" title="Sign Out">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    </button>
+                </div>
+                <a href="login.html" class="btn-login" id="btn-login-link">Sign In</a>
+                <button class="hamburger" id="hamburger-btn"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="terms-page">
+        <div class="page-header" style="text-align: center; margin-bottom: 40px;">
+            <h1 class="page-title">Terms & <span class="gradient-text">Conditions</span></h1>
+            <p class="page-subtitle">नियम और शर्तें — Please read carefully before ordering</p>
+        </div>
+
+        <div class="terms-card">
+            <div class="terms-section">
+                <h3>1. Ordering <span>ऑर्डर करना</span></h3>
+                <ul>
+                    <li>All orders are placed via this website and managed through <strong>WhatsApp</strong> confirmation.
+                        <span class="hindi">सभी ऑर्डर इस वेबसाइट के माध्यम से दिए जाएंगे और WhatsApp पर कन्फर्म किए जाएंगे।</span>
+                    </li>
+                    <li>Orders are confirmed once acknowledged by our team.
+                        <span class="hindi">हमारे द्वारा जवाब मिलने के बाद ही ऑर्डर कन्फर्म माना जाएगा।</span>
+                    </li>
+                    <li>Product availability is subject to stock. We reserve the right to cancel orders if products are out of stock.
+                        <span class="hindi">उत्पाद स्टॉक पर निर्भर हैं। स्टॉक खत्म होने पर हम ऑर्डर रद्द करने का अधिकार सुरक्षित रखते हैं।</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>2. Delivery <span>डिलीवरी</span></h3>
+                <ul>
+                    <li>We currently deliver <strong>only to Maharajganj, UP (PIN 273303)</strong> and surrounding areas.
+                        <span class="hindi">अभी डिलीवरी केवल महराजगंज और आसपास के क्षेत्रों (PIN 273303) में उपलब्ध है।</span>
+                    </li>
+                    <li>Delivery charges: <strong>₹99</strong> for orders below ₹2,000.
+                        <span class="hindi">₹2,000 से कम के ऑर्डर पर ₹99 डिलीवरी शुल्क लगेगा।</span>
+                    </li>
+                    <li><strong>Free delivery</strong> on orders above ₹2,000.
+                        <span class="hindi">₹2,000 से अधिक के ऑर्डर पर डिलीवरी मुफ़्त है।</span>
+                    </li>
+                    <li>Delivery time: Within 24-48 hours of order confirmation.
+                        <span class="hindi">ऑर्डर कन्फर्म होने के 24-48 घंटों के भीतर डिलीवरी की जाएगी।</span>
+                    </li>
+                    <li>During Diwali season, delivery may take up to 72 hours.
+                        <span class="hindi">दीवाली के दौरान डिलीवरी में 72 घंटे तक का समय लग सकता है।</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>3. Payment <span>भुगतान</span></h3>
+                <ul>
+                    <li>Payment modes: <strong>Cash on Delivery (COD)</strong> and <strong>UPI</strong>.
+                        <span class="hindi">भुगतान के तरीके: कैश ऑन डिलीवरी (COD) और UPI।</span>
+                    </li>
+                    <li>UPI payment details will be shared on WhatsApp after order confirmation.
+                        <span class="hindi">ऑर्डर कन्फर्म होने के बाद UPI की जानकारी WhatsApp पर दी जाएगी।</span>
+                    </li>
+                    <li>Full payment must be made at the time of delivery for COD orders.
+                        <span class="hindi">COD ऑर्डर के लिए डिलीवरी के समय पूरा भुगतान करना अनिवार्य है।</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>4. Return & Refund <span>वापसी और रिफंड</span></h3>
+                <ul>
+                    <li>Orders can only be cancelled within <strong>24 hours</strong> of placement, provided they have not been processed.
+                        <span class="hindi">ऑर्डर केवल देने के 24 घंटों के भीतर ही रद्द किए जा सकते हैं।</span>
+                    </li>
+                    <li><strong style="color:var(--accent);">No returns or refunds</strong> are accepted once the product is delivered.
+                        <span class="hindi">डिलीवरी के बाद कोई वापसी या रिफंड स्वीकार नहीं किया जाएगा।</span>
+                    </li>
+                    <li>Please check products at the time of delivery.
+                        <span class="hindi">कृपया डिलीवरी के समय ही सामान की जांच कर लें।</span>
+                    </li>
+                    <li>If you receive damaged or wrong products, contact us within <strong>2 hours</strong> of delivery with photo proof.
+                        <span class="hindi">गलत या खराब सामान मिलने पर 2 घंटे के भीतर फोटो के साथ संपर्क करें।</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>5. Safety <span>सुरक्षा</span></h3>
+                <ul>
+                    <li>All products are <strong>licensed and safety-certified</strong>.
+                        <span class="hindi">सभी उत्पाद लाइसेंस्ड और सुरक्षा-प्रमाणित हैं।</span>
+                    </li>
+                    <li>Fireworks should only be used under <strong>adult supervision</strong>.
+                        <span class="hindi">पटाखे हमेशा बड़ों की देखरेख में ही जलाएं।</span>
+                    </li>
+                    <li>Keep water and sand nearby when using fireworks.
+                        <span class="hindi">पटाखे जलाते समय पानी और रेत पास में रखें।</span>
+                    </li>
+                    <li>We are not responsible for any accidents or injuries caused by misuse.
+                        <span class="hindi">गलत इस्तेमाल से होने वाली किसी भी दुर्घटना के लिए हम जिम्मेदार नहीं होंगे।</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>6. Wedding Bookings <span>शादी की बुकिंग</span></h3>
+                <ul>
+                    <li>Wedding shows require at least <strong>7 days</strong> advance booking.
+                        <span class="hindi">शादी के शो के लिए कम से कम 7 दिन पहले बुकिंग करना अनिवार्य है।</span>
+                    </li>
+                    <li>Labour charge of <strong>₹600</strong> applies if on-site staff support is requested.
+                        <span class="hindi">लेबर की मांग करने पर ₹600 का अतिरिक्त शुल्क लगेगा।</span>
+                    </li>
+                    <li>Cancellation must be made 48 hours before the event for a partial refund of the deposit.
+                        <span class="hindi">बुकिंग रद्द करने के लिए 48 घंटे पहले सूचित करना होगा।</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="terms-section">
+                <h3>7. Contact <span>संपर्क</span></h3>
+                <p>📞 Phone: <strong>+91 95596 49538</strong></p>
+                <p>📍 Satbhariya, NH 730, Gorakhpur Road, Maharajganj 273303</p>
+                <p class="hindi">सतभररिया, NH 730, गोरखपुर रोड, महराजगंज 273303</p>
+            </div>
+
+            <div class="last-updated">
+                Last updated: October 2025
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <span class="logo-icon">🎆</span>
+                <span class="logo-text">Taj <span class="logo-highlight">Fireworks</span></span>
+                <p class="footer-desc">Premium fireworks for every celebration.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <p>📞 +91 95596 49538</p>
+                <p>📍 Maharajganj, UP - 273303</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Taj Fireworks. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js?v=4"></script>
+    <script src="js/auth.js?v=4"></script>
+    <script src="js/cart.js?v=4"></script>
+    <script src="js/ui.js?v=4"></script>
+</body>
+</html>

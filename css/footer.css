@@ -1,0 +1,92 @@
+/* ============================================
+   Footer — Premium Design
+   ============================================ */
+
+.footer {
+    background: #172337;
+    padding: 60px 24px 0;
+    position: relative;
+    color: #ffffff;
+}
+
+.footer::before {
+    display: none;
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-brand .logo-icon { font-size: 1.6rem; }
+.footer-brand .logo-text { font-size: 1.3rem; }
+
+.footer-desc {
+    color: #878787;
+    font-size: 0.85rem;
+    margin-top: 14px;
+    line-height: 1.7;
+}
+
+.footer-links h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 18px;
+    color: #878787;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-links h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+}
+
+.footer-links a,
+.footer-links p {
+    display: block;
+    font-size: 0.85rem;
+    color: #ffffff;
+    padding: 5px 0;
+    transition: all var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--primary-light);
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    border-top: 1px solid #454d5e;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .footer { padding: 40px 20px 0; }
+}

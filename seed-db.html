@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seed Firebase Database</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background: #0a0e1a; color: white; }
+        .btn { padding: 12px 24px; background: #FF6B35; color: white; border: none; cursor: pointer; border-radius: 8px; font-weight: bold;}
+        #log { margin-top: 20px; padding: 20px; background: #1a1f35; border-radius: 8px; font-family: monospace; white-space: pre-wrap; height: 300px; overflow-y: auto;}
+    </style>
+</head>
+<body>
+    <h1>Taj Fireworks — Database Seeder</h1>
+    <p>Click the button below to upload the 12 sample products into your real Firebase Firestore database.</p>
+    <button class="btn" id="seed-btn" onclick="seedDatabase()">Upload Demo Products to Firebase</button>
+    <div id="log">Waiting to start...</div>
+
+    <script src="js/config.js"></script>
+    <script>
+        function log(msg) {
+            const logEl = document.getElementById('log');
+            logEl.innerHTML += msg + '\n';
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        async function seedDatabase() {
+            const btn = document.getElementById('seed-btn');
+            btn.disabled = true;
+            btn.textContent = 'Uploading...';
+            log('Initializing Firebase connection...');
+
+            try {
+                await initFirebase();
+                log('Firebase connected successfully.');
+                log(`Found ${DEMO_PRODUCTS.length} products to upload.`);
+
+                for (let i = 0; i < DEMO_PRODUCTS.length; i++) {
+                    const p = DEMO_PRODUCTS[i];
+                    log(`Uploading [${i + 1}/${DEMO_PRODUCTS.length}]: ${p.name}...`);
+                    
+                    // Remove the id from the object so it's not duplicated in the document body, 
+                    // we use it as the document ID instead.
+                    const docData = { ...p };
+                    delete docData.id;
+
+                    await db.collection('products').doc(p.id).set(docData);
+                }
+
+                log('\n✅ SUCCESS! All products have been uploaded to your Firebase Database.');
+                log('You can now go to index.html and see your products loading live from the cloud!');
+                btn.textContent = 'Upload Complete';
+            } catch (error) {
+                log('\n❌ ERROR: ' + error.message);
+                btn.textContent = 'Upload Failed';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
